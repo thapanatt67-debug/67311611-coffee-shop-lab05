@@ -1,0 +1,39 @@
+@host = http://localhost:3000
+
+### List all coffees
+GET {{host}}/api/coffees
+
+### Get coffee by id (found)
+GET {{host}}/api/coffees/1
+
+### Get coffee by id (404)
+GET {{host}}/api/coffees/9999
+
+### Create coffee (201)
+POST {{host}}/api/coffees
+Content-Type: application/json
+
+{
+  "name": "Mocha",
+  "price": 85,
+  "type": "iced",
+  "description": "Chocolate coffee",
+  "available": true
+}
+
+### Update coffee (200)
+PATCH {{host}}/api/coffees/1
+Content-Type: application/json
+
+{
+  "price": 65,
+  "available": false
+}
+
+### Delete coffee (204)
+DELETE {{host}}/api/coffees/2
+### Lab 05: set unavailable (200)
+PATCH {{host}}/api/coffees/1
+Content-Type: application/json
+
+{ "available": false }
